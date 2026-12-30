@@ -1,17 +1,21 @@
-import readLine from 'readline';
+import readLine from "readline";
+import {
+  getAllMovies,
+  getMovieById,
+  createNewMovie,
+} from "./services/movie.service.js";
 
 const rl = readLine.createInterface({
-    input: process.stdin,
-    output: process.stdout
-    });
+  input: process.stdin,
+  output: process.stdout,
+});
 
-function getInput(quary){
-    return new Promise(resolve=>rl.question(quary,resolve));
+export function getInput(quary) {
+  return new Promise((resolve) => rl.question(quary, resolve));
 }
 
-
-async function menuHandler(){
-    const display = `==============================
+async function menuHandler() {
+  const display = `==============================
     Movie Collection Manager
 ==============================
 1. Show all movies
@@ -24,35 +28,37 @@ async function menuHandler(){
 8. Show statistics
 9. Exit
 `;
-    let userChoice = "";
-    while(userChoice!='9'){
-        userChoice = await getInput(display);
-        switch(userChoice){
-            case '1':
-                break;
-            case '2':
-                break;
-            case '3':
-                break;
-            case '4':
-                break;
-            case '5':
-                break;
-            case '6':
-                break;
-            case '7':
-                break;
-            case '8':
-                break;
-            case '9':
-                break;
-            default:
-                console.log("Error! please choose an option (1-9)");
-                break;     
-        }
+  let userChoice = "";
+  while (userChoice != "9") {
+    userChoice = await getInput(display);
+    switch (userChoice) {
+      case "1":
+        await getAllMovies();
+        break;
+      case "2":
+        await getMovieById();
+        break;
+      case "3":
+        await createNewMovie();
+        break;
+      case "4":
+        break;
+      case "5":
+        break;
+      case "6":
+        break;
+      case "7":
+        break;
+      case "8":
+        break;
+      case "9":
+        break;
+      default:
+        console.log("Error! please choose an option (1-9)");
+        break;
     }
-    rl.close();
+  }
+  rl.close();
 }
-
 
 menuHandler();
