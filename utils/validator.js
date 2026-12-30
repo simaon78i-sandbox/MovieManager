@@ -8,33 +8,34 @@ export function validateDetails(details) {
 
 export function validateId(id) {
   if (id < 0) {
-    throw new Error("id must be an integer greater then 0.");
+    throw new Error("Error:id must be an integer greater then 0.");
   }
+  return id;
 }
 
 export function validateTitle(title) {
   if (!title) {
-    throw new Error("movie title cannot be empty.");
+    throw new Error("Error:movie title cannot be empty.");
   }
 }
 
 export function validateGenre(genre) {
   if (!genre) {
-    throw new Error("movie genre cannot be empty.");
+    throw new Error("Error:movie genre cannot be empty.");
   }
 }
 
 export function validateYear(year) {
-  if (!year > 0) {
-    throw new Error("year in wrong format!");
+  if (year <= 1900) {
+    throw new Error("Error:year in wrong format!");
   }
-  if (Date.now() < year) {
-    throw new Error("year cannot be in the future.");
+  if (Date.now() < Date.UTC(year)) {
+    throw new Error("Error:year cannot be in the future.");
   }
 }
 
 export function validtaeRating(rating) {
-  if (!rating > 0 || rating > 10) {
-    throw new Error("rating must be number between(1-10)");
+  if (rating < 0 || rating > 10) {
+    throw new Error("Error:rating must be number between(0-10)");
   }
 }

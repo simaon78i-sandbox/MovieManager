@@ -3,6 +3,11 @@ import {
   getAllMovies,
   getMovieById,
   createNewMovie,
+  deleteMovie,
+  updateRate,
+  searchByTitle,
+  sortByGenre,
+  showStatistics,
 } from "./services/movie.service.js";
 
 const rl = readLine.createInterface({
@@ -42,14 +47,19 @@ async function menuHandler() {
         await createNewMovie();
         break;
       case "4":
+        await deleteMovie();
         break;
       case "5":
+        await updateRate();
         break;
       case "6":
+        await searchByTitle();
         break;
       case "7":
+        await sortByGenre();
         break;
       case "8":
+        await showStatistics();
         break;
       case "9":
         break;

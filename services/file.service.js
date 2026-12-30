@@ -13,3 +13,7 @@ export async function writeToJson(movie) {
   movies.splice(movies.length, 0, movie);
   fs.writeFile("data/movies.json", JSON.stringify(movies), () => null);
 }
+
+export async function updateJson(movies) {
+  fs.writeFile("data/movies.json", JSON.stringify(movies), () => null);
+}

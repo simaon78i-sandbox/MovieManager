@@ -11,20 +11,13 @@
     "title": "sssd",
     "genre": "ddsssf",
     "year": "1950",
-    "rating": "2.6"
+    "rating": 2.6
   },
   {
     "id": 3,
     "title": "Inception",
     "genre": "Sci-Fi",
     "year": 2010,
-    "rating": 8.8
-  },
-  {
-    "id": 4,
-    "title": "djwdjwkd",
-    "genre": "snjsn",
-    "year": "12",
-    "rating": "1"
+    "rating": 5
   }
 ]
