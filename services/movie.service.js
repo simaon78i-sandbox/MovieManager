@@ -132,7 +132,7 @@ export async function showStatistics() {
   const movies = await readFromJson();
   console.log(`
     amount: ${movies.length}
-    average:${movies.reduce((sum, cur) => (sum += cur.rating), 0) / movies.length}
+    average:${movies.reduce((sum, cur) => sum + cur.rating, 0) / movies.length}
     max rating:${Math.max(...movies.map((movie) => movie.rating))}
     `);
 }
