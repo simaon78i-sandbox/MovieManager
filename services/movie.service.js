@@ -7,7 +7,6 @@ import {
   validateTitle,
   validateGenre,
 } from "../utils/validator.js";
-import { log } from "console";
 
 export async function getAllMovies() {
   try {
